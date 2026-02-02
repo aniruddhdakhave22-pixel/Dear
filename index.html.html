@@ -1,0 +1,212 @@
+!DOCTYPE html
+html lang=en
+head
+  meta charset=UTF-8 
+  meta name=viewport content=width=device-width, initial-scale=1.0
+  titleMy Valentine 💖title
+
+  style
+     {
+      box-sizing border-box;
+      font-family Poppins, sans-serif;
+    }
+
+    body {
+      margin 0;
+      background linear-gradient(135deg, #ff758c, #ff7eb3);
+      color #fff;
+      display flex;
+      justify-content center;
+      align-items center;
+      min-height 100vh;
+    }
+
+    .card {
+      background rgba(255,255,255,0.15);
+      backdrop-filter blur(10px);
+      border-radius 20px;
+      padding 24px;
+      width 100%;
+      max-width 420px;
+      box-shadow 0 10px 30px rgba(0,0,0,0.25);
+      animation fade 0.6s ease;
+    }
+
+    h1, h2 {
+      text-align center;
+      margin-bottom 12px;
+    }
+
+    p {
+      text-align center;
+      margin-bottom 16px;
+      font-size 16px;
+    }
+
+    .options button {
+      width 100%;
+      padding 12px;
+      margin 8px 0;
+      border none;
+      border-radius 12px;
+      font-size 16px;
+      cursor pointer;
+      background #fff;
+      color #ff4d6d;
+      font-weight 600;
+      transition 0.3s;
+    }
+
+    .options buttonhover {
+      background #ffe3ec;
+      transform scale(1.02);
+    }
+
+    .start-btn {
+      background #fff;
+      color #ff4d6d;
+      padding 14px;
+      width 100%;
+      border-radius 14px;
+      font-size 18px;
+      border none;
+      cursor pointer;
+      font-weight bold;
+    }
+
+    .whatsapp {
+      background #25D366;
+      color #fff;
+      padding 14px;
+      width 100%;
+      border-radius 14px;
+      font-size 18px;
+      border none;
+      cursor pointer;
+      margin-top 12px;
+    }
+
+    @keyframes fade {
+      from {opacity 0; transform translateY(20px);}
+      to {opacity 1; transform translateY(0);}
+    }
+  style
+head
+
+body
+
+  div class=card id=appdiv
+
+  script
+    const app = document.getElementById(app);
+
+    const questions = [
+      {
+        q How did you feel when you first saw me,
+        o [😍 Love at first sight, 😊 Curious, 😎 Playing it cool]
+      },
+      {
+        q What do you love most about me,
+        o [My smile 😊, My care 💗, My madness 🤪, All of the above 💯]
+      },
+      {
+        q When you think of “us”, what comes to mind,
+        o [Forever ♾️, Adventures ✈️, Comfort & love 🫂]
+      },
+      {
+        q Who fell in love first,
+        o [You 😜, Me 😇, Both at the same time 💞]
+      },
+      {
+        q What’s my cutest habit,
+        o [Talking nonsense 🤭, Caring too much 🥹, Being jealous 😅]
+      },
+      {
+        q Rate my romance skills 😏,
+        o [⭐⭐⭐⭐⭐ Perfect, ⭐⭐⭐⭐ Needs hugs, ⭐⭐⭐ Still learning]
+      },
+      {
+        q How safe do you feel with me,
+        o [Very safe 🤍, Safe and happy 💕, My home 🏠]
+      },
+      {
+        q What do you want from me always,
+        o [Love ❤️, Honesty 🤝, Time ⏳, Everything 💖]
+      },
+      {
+        q When you’re sad, what should I do,
+        o [Hug you tight 🤗, Listen quietly 👂, Make you laugh 😄]
+      },
+      {
+        q Our dream date would be,
+        o [Candlelight dinner 🕯️, Long drive 🚗, Movie + cuddles 🎬]
+      },
+      {
+        q Where do you see us in the future,
+        o [Married 👰🤵, Traveling together 🌍, Growing old together 💑]
+      },
+      {
+        q Will you be my Valentine forever,
+        o [Yes 💘, Obviously 🙄❤️, Always & forever ♾️]
+      }
+    ];
+
+    let index = -1;
+
+    function renderStart() {
+      app.innerHTML = `
+        h1💝 Happy Valentine’s Day 💝h1
+        pI made something special just for you 💖p
+        button class=start-btn onclick=next()Start 💕button
+      `;
+    }
+
+    function renderQuestion() {
+      const q = questions[index];
+      app.innerHTML = `
+        h2${q.q}h2
+        div class=options
+          ${q.o.map(opt = button onclick=next()${opt}button).join()}
+        div
+      `;
+    }
+
+    function renderProposal() {
+      app.innerHTML = `
+        h1💍 One Last Question 💍h1
+        h2Will you marry meh2
+        div class=options
+          button onclick=renderFinal()YES 💖button
+          button onclick=alert('Wrong answer 😜 Try again!')YES but shy 🙈button
+        div
+      `;
+    }
+
+    function renderFinal() {
+      const msg = encodeURIComponent(
+        I said YES 💖 Forever with you ♾️
+      );
+
+      app.innerHTML = `
+        h1💖 I Love You 💖h1
+        pYou are my today, tomorrow & forever ♾️p
+        button class=whatsapp onclick=window.open('httpswa.metext=${msg}','_blank')
+          Share on WhatsApp 💬
+        button
+      `;
+    }
+
+    function next() {
+      index++;
+      if (index  questions.length) {
+        renderQuestion();
+      } else {
+        renderProposal();
+      }
+    }
+
+    renderStart();
+  script
+
+body
+html
